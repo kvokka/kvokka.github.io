@@ -1,0 +1,205 @@
+# The whole CV. Edit this file, then `npm run build` → dist/index.html + dist/<pdf>.
+# Text fields accept **bold**, *italic* and [links](https://…).
+
+name: Mikhail “Mike” Beliakov
+headline: Senior AI Staff Engineer · Platform / SRE — Software Factories · GCP · Kubernetes · Terraform
+pdf: Mikhail_Beliakov_CV.pdf
+contacts:
+  - Remote (UK / EU time zones)
+  - EU citizen (Portugal)
+  - "[kvokka@yahoo.com](mailto:kvokka@yahoo.com)"
+  - "[linkedin.com/in/kvokka](https://www.linkedin.com/in/kvokka)"
+  - "[github.com/kvokka](https://github.com/kvokka)"
+  - "[github.com/umum-ai](https://github.com/umum-ai)"
+
+sections:
+  - title: Profile
+    paragraphs:
+      - >-
+        Hands-on AI, Platform and Site Reliability Engineer with 20+ years in technology, moving from systems
+        administration and software engineering into infrastructure architecture, SRE and platform engineering on GCP
+        and Kubernetes since 2018, and from there into AI engineering. Currently builds software factories at umum-ai:
+        agent-driven systems that automate engineering processes and produce code autonomously. Before that, worked in a
+        GCP-centric estate of ~150 GCP projects, 500+ repositories and 100+ Terraform modules, and spent six years in a
+        small autonomous team with substantial production ownership of a 100,000+ DAU platform across GCP and AWS.
+      - >-
+        Focused on process automation, autonomous code generation, infrastructure provisioning, GitOps and self-service
+        tooling. Prefers the least complicated system capable of solving the actual problem, and is comfortable removing
+        abstractions that add more operational cost than value.
+
+  - title: Core skills
+    items:
+      - "**AI engineering**: software factories, agentic workflows, multi-agent orchestration, agent harnesses, autonomous code generation, Claude Code and Codex, MCP servers, RAG, embeddings, context engineering, LLM evals, guardrails, agent permissions and sandboxing"
+      - "**Cloud & Kubernetes**: GCP (production, ~150-project estate), GKE, EKS, AWS, Docker, Helm, Rancher, Cloudflare (WAF, traffic management)"
+      - "**IaC & GitOps**: Terraform / OpenTofu (100+ modules), Digger, Atlantis, Argo CD, Packer, Ansible, Crossplane"
+      - "**CI/CD & GitHub**: GitHub Actions, GitHub Apps, self-hosted runners, GitLab CI, Jenkins"
+      - "**Reliability & observability**: Prometheus, Grafana, Datadog (incl. Datadog Operator), alert design, signal correlation, incident response, RCA"
+      - "**Data**: PostgreSQL, MySQL, Redis — migrations, replication, cross-cloud and zero-downtime moves"
+      - "**Developer platforms**: Backstage, self-service infrastructure, ephemeral staging environments"
+      - "**Languages**: Go, Rust, Python, TypeScript, Ruby, SQL, Bash"
+
+  - title: Experience
+    jobs:
+      - heading: "**umum-ai** — Senior AI Staff Engineer"
+        dates: Jul 2026 – Present
+        meta: Remote · software factories · process automation and autonomous code generation
+        bullets:
+          - >-
+            Design and build software factories of several kinds: agent-driven pipelines that automate engineering
+            processes and generate code autonomously, from task intake through implementation, CI, review and staging,
+            with people at defined gates rather than in every step.
+          - >-
+            **loop-manager** ([kvokka/loop-manager](https://github.com/kvokka/loop-manager), Rust): harness-independent
+            orchestrator for long-running agent workflows — agent steps, commands, owner questions, gates and loops back
+            to earlier steps. Every run gets its own git worktree and, optionally, an isolated harness config; runs start
+            by hand, from events, on a schedule or from a task tracker.
+          - >-
+            **Sandcastle** ([umum-ai/sandcastle](https://github.com/umum-ai/sandcastle), Rust, in active development):
+            throwaway multi-repository staging environments from a GitHub comment, a CLI call or an agent's MCP tool
+            call — builds the chosen branch of each repository, applies an OpenTofu stack, runs migrations and health
+            probes, and reports in a single status comment; removed by command, TTL or closing the issue. A self-hosted
+            GitHub App that uses no GitHub Actions minutes.
+          - >-
+            Open-source Claude Code ↔ Codex integration
+            ([umum-ai/claude-codex-bridge](https://github.com/umum-ai/claude-codex-bridge),
+            [kvokka/codex-mcp](https://github.com/kvokka/codex-mcp)): delegate tasks from Claude Code to Codex agents
+            asynchronously, with live progress, steering and resumable sessions.
+          - >-
+            Agent harness engineering for Claude Code and Codex
+            ([kvokka/kvokka-harness-plugins](https://github.com/kvokka/kvokka-harness-plugins)): guardrails on
+            destructive commands, context budgets, prompt-cache warming and multi-agent coordination with file
+            reservations, plus sandboxing, scoped permissions and separate agent identities for safe tool access.
+          - >-
+            Context engineering and retrieval: RAG and embedding pipelines, Cache-Augmented Generation over project
+            documentation with verified citations ([kvokka/cag-mcp](https://github.com/kvokka/cag-mcp)), prompt caching,
+            structured / schema-constrained output, LLM evaluation and LLM-as-a-judge, and multi-model routing across
+            Claude and GPT models.
+
+      - heading: "**Checkatrade** — Senior Site Reliability Engineer → AI Engineer"
+        dates: Aug 2025 – Jul 2026
+        meta: >-
+          United Kingdom / Remote · rolling contract · 100,000+ DAU · 150+ engineers · 500+ repositories / 100+
+          microservices · ~150 GCP projects · ~4 Kubernetes clusters · 100+ Terraform modules · multi-cloud with GCP as
+          a major platform
+        bullets:
+          - >-
+            Joined an estate carrying significant infrastructure and platform technical debt; worked hands-on across the
+            GCP production platform, with Terraform at organisational scale across 100+ modules and ~150 projects — most
+            running GCP-native services such as Cloud Run and Compute Engine rather than Kubernetes.
+          - >-
+            Replaced Atlantis with Digger for Terraform pull-request automation, resolving recurring lock contention and
+            Terraform-plan reliability issues.
+          - >-
+            Designed a self-service Resources Registry giving engineers and AI agents a unified, queryable view of
+            infrastructure resources.
+          - >-
+            Replaced a fragile Crossplane-based Datadog integration with the Datadog Operator, removing unnecessary
+            abstraction in favour of a vendor-supported observability control plane.
+          - >-
+            Reduced false-positive incidents by approximately 98% through reworked Datadog and Prometheus alerting logic
+            and signal correlation.
+          - >-
+            Consolidated and simplified GitHub Actions workflows, reducing CI/CD maintenance overhead and improving
+            developer feedback cycles.
+          - >-
+            Implemented targeted Cloudflare WAF and traffic-management changes to strengthen application security and
+            improve routing.
+          - >-
+            As the role shifted toward AI engineering (formalised as AI Engineer on the next contract), helped structure
+            MCP servers, AI skills and agent workflows with attention to permissions, sandboxing, observability and safe
+            tool access, while continuing platform and reliability work.
+
+      - heading: "**Legend (formerly Replay Poker)** — Senior Site Reliability Engineer"
+        dates: Jul 2019 – Jun 2025
+        meta: >-
+          United Kingdom / Remote · 100,000+ DAU gaming platform · AWS and GCP · small autonomous senior team with
+          substantial production ownership inside a 100+ engineer organisation
+        bullets:
+          - >-
+            Designed, operated and improved highly available production infrastructure on GCP and AWS with Kubernetes,
+            Terraform, Packer and Ansible.
+          - >-
+            Implemented Argo CD-based deployment and GitOps practices; modernised CI/CD and reduced release-cycle
+            friction.
+          - >-
+            Executed complex MySQL and PostgreSQL migrations across cloud providers, using zero-downtime patterns where
+            appropriate; worked through replication, compatibility and sequencing challenges of the MySQL 5.6 → 8.x
+            upgrade.
+          - >-
+            Worked through a managed-database (DBaaS) migration that failed on its first attempt: root-cause analysis,
+            redesign toward a more locally controlled approach, and a successful second migration. Presented the lessons
+            at DevOpsCon London 2024.
+          - >-
+            Designed and maintained self-hosted Prometheus and Grafana observability alongside Datadog, improving
+            operational visibility and reducing dependence on third-party services.
+          - >-
+            Worked on disaster-recovery redundancy for storage and core services, so databases and core services could
+            be restored if the primary GCP environment became unavailable; the recovery path was largely automated.
+          - >-
+            Introduced Backstage as a developer portal, reducing onboarding friction and improving infrastructure
+            discoverability.
+          - Led and participated in incident response; improved production troubleshooting and reduced mean time to resolution.
+          - Built infrastructure tooling and automation to remove repetitive operational work.
+
+      - heading: "**Bitstudios** — Software Architect"
+        dates: Sep 2018 – Feb 2019
+        meta: Remote (US) · ~20-engineer organisation
+        bullets:
+          - >-
+            Architected scalable microservices on Google Kubernetes Engine and designed infrastructure around
+            containerised deployment.
+          - >-
+            Established repeatable infrastructure and deployment standards with Terraform and Helm; worked on
+            autoscaling and self-healing, improving production resilience and reducing downtime.
+          - >-
+            Strengthened DevOps practices, working directly with software engineers rather than treating infrastructure
+            as a separate discipline.
+
+      - heading: "**Earlier engineering experience**"
+        dates: 1999 – 2018
+        bullets:
+          - >-
+            **Seegno**, Senior Software Engineer (2018): Node.js/Koa microservices for a cryptocurrency exchange; Docker,
+            AWS, Drone CI; frequent zero-downtime deployments.
+          - >-
+            **Box+Dice / MRI Software**, Senior Lead Software Engineer (2017–2018): hands-on technical lead mentoring six
+            engineers; Rails 5 modernisation; stabilised and parallelised a ~20,000-test estate; containerised developer
+            environments.
+          - >-
+            **Enicad Development**, Senior Software Engineer (2016–2017): video platform on a proprietary CDN of 300+
+            servers; owned parts of the CDN component lifecycle; moved deployments from Capistrano to GitLab CI, Docker
+            and Rancher; Chef; production incident recovery.
+          - "**Arcsis**, Senior Software Engineer (2015–2016): Ruby on Rails and Sinatra; architected a CRM platform from scratch."
+          - >-
+            **1999–2015**: system administration, systems architecture and CTO roles — led six engineers, grew a 20-user
+            workgroup into a 100+ user network, connected remote branches over dial-up and VPN, administered a
+            distributed network over low-bandwidth links, and ran database operations and infrastructure migrations.
+
+  - title: Selected open source
+    items:
+      - >-
+        **PR Size Labeler** (Go, [kvokka/pr-size-labeler](https://github.com/kvokka/pr-size-labeler)): GitHub App that
+        centralises PR size labelling across repositories from one service — configuration-driven thresholds, proactive
+        relabelling, recovery of missed webhook deliveries after restarts, and no GitHub Actions minutes consumed.
+      - "**pp_sql** ([kvokka/pp_sql](https://github.com/kvokka/pp_sql)): ActiveRecord SQL formatting utility with 270+ GitHub stars."
+      - >-
+        **Hugging Face Deployment Action** ([kvokka/huggingface](https://github.com/kvokka/huggingface)): reusable
+        composite GitHub Action for syncing projects to Hugging Face Spaces, Models and Datasets, with secrets/variables
+        and an optional public proxy for private Space APIs.
+      - >-
+        **kvokka-agent** ([github.com/kvokka-agent](https://github.com/kvokka-agent)): agent work runs under a separate
+        GitHub identity to isolate credentials, permissions and blast radius.
+      - >-
+        **Personal platform** (private, 11 repositories, available for review): staging environments are created by
+        commit-driven commands handled by my own GitHub App, with Digger running Terraform. Also published a small public
+        Digger setup for projects without external dependencies.
+
+  - title: Speaking · Certifications · Education · Languages
+    items:
+      - "**DevOpsCon London 2024**: “Experiences with Database Migration: MySQL → DBaaS → Own Solution”."
+      - >-
+        **Certifications**: [Certified Kubernetes Application Developer (CKAD)](static/assets/ckad.pdf), CNCF, 2020 ·
+        [Google Cloud Professional Cloud Architect](static/assets/gcp.pdf), 2020 (expired).
+      - "**Education**: Bachelor’s Degree in Computer Science, Pskov Volny Institute, 2001–2007."
+      - "**Languages**: English (C1, professional) · Russian (native) · Portuguese (A2)."
+      - "**References**: LinkedIn recommendations from engineering, platform, product and management colleagues."

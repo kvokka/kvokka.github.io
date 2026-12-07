@@ -1,0 +1,103 @@
+@font-face { font-family: Lato; font-weight: 400; font-style: normal; src: url(fonts/lato-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 400; font-style: italic; src: url(fonts/lato-400-italic.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; font-style: normal; src: url(fonts/lato-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; font-style: italic; src: url(fonts/lato-700-italic.woff2) format('woff2'); }
+
+:root {
+  --accent: #1f4e79;
+  --text: #1a1a1a;
+  --muted: #666;
+  --rule: #1f4e79;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: #eef0f3; }
+
+body {
+  font-family: Lato, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.33;
+  color: var(--text);
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.page {
+  max-width: 210mm;
+  margin: 0 auto 32px;
+  padding: 18mm 17mm;
+  background: #fff;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, .08);
+}
+
+header { margin-bottom: 14px; }
+h1 { font-size: 23pt; line-height: 1.15; }
+.headline { font-size: 12pt; color: var(--accent); margin-top: 1px; }
+.contacts { font-size: 8.5pt; color: var(--muted); margin-top: 2px; }
+.contacts a { white-space: nowrap; }
+
+section { margin-top: 10px; }
+h2 {
+  font-size: 10.5pt;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+  margin-bottom: 7px;
+  break-after: avoid;
+}
+section > p { margin-bottom: 5px; }
+
+ul { padding-left: 16px; }
+li { margin-bottom: 1px; }
+li::marker { font-size: 0.85em; }
+
+.job { margin-bottom: 8px; }
+.job h3 { font-size: 9.8pt; font-weight: 400; break-after: avoid; }
+.job h3 .dates { color: var(--muted); }
+.meta { font-style: italic; color: var(--muted); font-size: 9pt; margin-bottom: 3px; break-after: avoid; }
+
+.toolbar { max-width: 210mm; margin: 0 auto; padding: 16px 0; text-align: right; }
+.download {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.download:hover { text-decoration: none; background: #163a5c; }
+
+@media screen {
+  .page a { color: var(--accent); }
+}
+
+@media screen and (min-width: 701px) {
+  .toolbar, .page { zoom: 1.15; }
+}
+
+@media (max-width: 700px) {
+  .toolbar { padding: 12px; }
+  .page { padding: 20px 16px; box-shadow: none; }
+  h1 { font-size: 20pt; }
+}
+
+@page {
+  size: A4;
+  margin: 13mm 16mm 14mm;
+  @bottom-right {
+    content: 'Mikhail Beliakov — page ' counter(page);
+    font-family: Lato, sans-serif;
+    font-size: 7.5pt;
+    color: #888;
+  }
+}
+
+@media print {
+  html { background: none; }
+  .toolbar { display: none; }
+  .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  li, .meta { break-inside: avoid; }
+}
