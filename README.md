@@ -1,72 +1,60 @@
-# Mike Beliakov - Resume Site
+# Mike Beliakov — CV
 
-This is the source code for my professional resume website, built with [Jekyll](https://jekyllrb.com/) and hosted on GitHub Pages. It features a clean, responsive design tailored for showcasing technical skills, experience, and certifications.
+Source of [kvokka.github.io](https://kvokka.github.io): the CV as a web page and as a PDF, both rendered from one file.
 
-## 🚀 Getting Started
+| File | What |
+|---|---|
+| [`cv.yml`](cv.yml) | all the content. Text accepts `**bold**`, `*italic*` and `[links](https://…)` |
+| [`style.css`](style.css) | the look, for the screen and for print (the PDF) |
+| [`build.mjs`](build.mjs) | renders `dist/index.html`, then prints it with Chromium (Playwright) to `dist/Mikhail_Beliakov_CV.pdf` |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | CI: builds every pull request, publishes `master` |
 
-You can run this project locally using **Docker** (recommended) or a local **Ruby** environment.
+## Changing the CV
 
-### Option 1: Docker (Recommended)
+1. Edit `cv.yml` (content) or `style.css` (look) on a branch.
+2. Preview locally (below), or open a pull request: CI builds it and attaches the PDF to the run as the
+   **cv-pdf** artifact (the PR's *Checks* tab → the run → *Artifacts*). Nothing is published from a pull request.
+3. Merge to `master`. CI rebuilds and publishes the site, with the PDF at
+   <https://kvokka.github.io/Mikhail_Beliakov_CV.pdf> (the site's *Download PDF* button links to it).
 
-Ensure you have [Docker](https://www.docker.com/products/docker-desktop) and `docker-compose` installed.
+The PDF is never committed: CI builds it from the source every time, so it cannot drift from `cv.yml`.
 
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/kvokka/kvokka.github.io.git
-    cd kvokka.github.io
-    ```
+## Local preview
 
-2. **Start the server:**
-    ```bash
-    docker-compose up
-    ```
+The build needs Node.js 24+ and Chromium. Once:
 
-3. **Access the site:**
-    Open your browser and navigate to `http://localhost:4000`.
+```sh
+npm ci
+npx playwright install --with-deps chromium
+```
 
-    *Note: The server supports live reloading, so changes to files will automatically refresh the page.*
+Then:
 
-### Option 2: VS Code Dev Containers
+```sh
+npm run dev     # rebuilds dist/ on every save of cv.yml, style.css or build.mjs
+npm run build   # one build
+npm test
+```
 
-If you use Visual Studio Code, you can open this project inside a fully configured container.
+Open `dist/index.html` (the web page) and `dist/Mikhail_Beliakov_CV.pdf` (the PDF) straight from disk; no server
+is needed. A PDF viewer that reloads on change (most do) shows each save.
 
-1. Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
-2. Open the project folder in VS Code.
-3. Click "Reopen in Container" when prompted (or use the Command Palette: `Dev Containers: Reopen in Container`).
-4. Once inside, the server should start automatically, or you can run `jekyll serve`.
+Without Chromium's system libraries on the host, build in the Playwright image CI uses (Docker only, no Node needed
+on the host):
 
-### Option 3: Local Ruby Environment
+```sh
+npm run docker:build
+```
 
-If you prefer running it directly on your machine:
+## Deploy
 
-1. **Prerequisites:**
-   * Ruby (version 2.7 or higher recommended)
-   * Bundler (`gem install bundler`)
+Every push to `master` publishes `dist/` through GitHub Actions. The repository's Pages source must be
+**GitHub Actions**: <https://github.com/kvokka/kvokka.github.io/settings/pages> → *Build and deployment* →
+*Source*.
 
-2. **Install Dependencies:**
-    ```bash
-    bundle install
-    ```
+The Playwright version in `package.json` and the image tag in the workflow and in `docker:build` go together:
+update them at once.
 
-3. **Run the Server:**
-    ```bash
-    bundle exec jekyll serve
-    ```
+## License
 
-4. **Access the site:**
-    Go to `http://localhost:4000`.
-
-## 📝 Customization
-
-The site content is data-driven. You can update your information by editing the YAML files in the `_data/` directory:
-
-* **`_data/timeline.yml`**: Your professional experience and work history.
-* **`_data/programming-skills.yml`**: Top programming languages and technical skills.
-* **`_data/other-skills.yml`**: Infrastructure, cloud, and tool-based skills.
-* **`_data/certifications.yml`**: Certifications, awards, and publications.
-* **`_config.yml`**: Global site settings (title, author, description, social links).
-* **`pages/index.md`**: The main layout structure.
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+[MIT](LICENSE)

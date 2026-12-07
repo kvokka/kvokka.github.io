@@ -1,0 +1,16 @@
+{
+  "name": "kvokka-cv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --watch-path=cv.yml --watch-path=style.css --watch-path=build.mjs build.mjs",
+    "docker:build": "docker run --rm -u \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"$PWD\":/w -w /w mcr.microsoft.com/playwright:v1.65.2-noble sh -c 'npm ci && npm run build'",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/lato": "^5.3.1",
+    "playwright": "^1.65.2",
+    "yaml": "^2.9.1"
+  }
+}
